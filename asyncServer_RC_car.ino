@@ -63,36 +63,40 @@ void setup() {
 
  
   server.on("/get", HTTP_GET, [] (AsyncWebServerRequest *request) {
-            if(request->hasParam("direction")){
-     String dir = request->getParam("direction")->value();
+     if(request->hasParam("direction")){
+       String dir = request->getParam("direction")->value();
               //looks for the parameter "direction" in the get request and checks the value of the parameter 
      if(dir=="L"){
-   analogWrite(enable1Pin,128);
+  analogWrite(enable1Pin,128);
   analogWrite(enable2Pin,128);
+       
   digitalWrite(motor1Pin1, LOW);
   digitalWrite(motor1Pin2, LOW); 
   digitalWrite(motor2Pin1, LOW);
   digitalWrite(motor2Pin2, HIGH);
   }
    else if(dir=="R"){
-   analogWrite(enable1Pin,128);
+  analogWrite(enable1Pin,128);
   analogWrite(enable2Pin,128);
+     
   digitalWrite(motor1Pin1, LOW);
   digitalWrite(motor1Pin2, HIGH); 
   digitalWrite(motor2Pin1, LOW);
   digitalWrite(motor2Pin2, LOW);
   }
    else if(dir=="F"){
-   analogWrite(enable1Pin,128);
+  analogWrite(enable1Pin,128);
   analogWrite(enable2Pin,128);
+     
   digitalWrite(motor1Pin1, LOW);
   digitalWrite(motor1Pin2, HIGH); 
   digitalWrite(motor2Pin1, LOW);
   digitalWrite(motor2Pin2, HIGH);
   }
    else if(dir=="B"){
-   analogWrite(enable1Pin,128);
+  analogWrite(enable1Pin,128);
   analogWrite(enable2Pin,128);
+     
   digitalWrite(motor1Pin2, LOW);
   digitalWrite(motor1Pin1, HIGH); 
   digitalWrite(motor2Pin2, LOW);
