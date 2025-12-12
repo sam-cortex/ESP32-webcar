@@ -5,8 +5,8 @@
 
 AsyncWebServer server(80);
 
-const char* ssid = "KOLIGE HOUSE 4G";
-const char* password = "SAVI#3jenu";
+const char* ssid = "*****"; //your ssid
+const char* password = "******"; //your password
 String MESSAGE;
 const char index_html[] PROGMEM = R"rawliteral(
 <!DOCTYPE HTML><html><head>
@@ -22,12 +22,18 @@ const char index_html[] PROGMEM = R"rawliteral(
   <input type="submit" value="Submit">
   </form><br>
 </body></html>)rawliteral";
+//basic html to take inputs from user side
+
 int motor1Pin1 = 27; 
 int motor1Pin2 = 26; 
 int motor2Pin1 = 25; 
 int motor2Pin2 = 13; 
+//choosing pins for direction of motors 1 and 2 
+
 int enable1Pin = 14; 
 int enable2Pin = 12;
+//choosing pins for the speed of each motor
+
 void setup() {
  pinMode(motor1Pin1,OUTPUT);
  pinMode(motor1Pin2,OUTPUT);
@@ -35,24 +41,31 @@ void setup() {
  pinMode(motor2Pin2,OUTPUT);
  pinMode(enable1Pin,OUTPUT);
  pinMode(enable2Pin,OUTPUT);
+//setting pin type
+  
   Serial.begin(115200);
-  WiFi.begin(ssid, password);
+  WiFi.begin(ssid, password); 
+  //connecting to wifi
+  
   while (WiFi.waitForConnectResult() != WL_CONNECTED) {
-    Serial.println("WiFi connecting");
-   
+    Serial.println("WiFi connecting"); //waiting for the wifi to connec
   }
+  
   Serial.println();
   Serial.print("IP Address: ");
   Serial.println(WiFi.localIP());
+  //shows the IP address of the network
 
   server.on("/", HTTP_GET, [](AsyncWebServerRequest *request){
     request->send(200, "text/html", index_html);
   });
+  //creates an http server based on the html and which takes GET requests
 
  
   server.on("/get", HTTP_GET, [] (AsyncWebServerRequest *request) {
             if(request->hasParam("direction")){
      String dir = request->getParam("direction")->value();
+              //looks for the parameter "direction" in the get request and checks the value of the parameter 
      if(dir=="L"){
    analogWrite(enable1Pin,128);
   analogWrite(enable2Pin,128);
@@ -92,7 +105,10 @@ void setup() {
   digitalWrite(motor2Pin1, LOW);
   }
   }
+//based on the value of the parameter "direction" gives the motor right, left, forward, backward or stop input
+    
     request->send(200, "text/html", "HTTP GET request sent to your ESP on input field <a href='/'>Go back</a>");});
+  //provides a link to go back to the original control panel page
   
   server.begin();
    
